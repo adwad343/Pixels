@@ -59,6 +59,39 @@ int main(){
             else continue;
         }
     }
+
+    // hollow box
+    for(int i = 150;i <= 300;i++){     // line from 150,50 to 300,150
+        for(int j = 50;j <= 200;j++){
+            
+            if(i==150 || i== 300 || j==50 || j==200){
+                img.at<cv::Vec3b>(i,j)[0] = 120;
+                img.at<cv::Vec3b>(i,j)[1] = 40;
+                img.at<cv::Vec3b>(i,j)[2] = 67; 
+        }
+            
+        }
+    }
+
+    // circle
+    int x,y,r;
+    cout<<"enter center coordinates and radius"<<endl;
+
+    cin>>x>>y>>r;
+    int i= y-r,j=x-r;
+    for(int i= x-r; i<=x+r;i++){
+        for(int j= y-r;j<=y+r;j++){
+
+            if( ((x-j)*(x-j) )+((y-i)*(y-i))<= r*r ){
+                img.at<cv::Vec3b>(i,j)[0] = 255;
+        img.at<cv::Vec3b>(i,j)[1] = 255;
+        img.at<cv::Vec3b>(i,j)[2] = 255;
+
+            }
+
+        }
+    }
+
     cv::imshow("Drawing", img);
     cv::waitKey(0);
 
